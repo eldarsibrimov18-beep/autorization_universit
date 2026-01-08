@@ -1,0 +1,115 @@
+body,
+html {
+    margin: 0;
+    border: none;
+    padding: 0;
+    display: block;
+}
+
+:root {
+    --width_line_or: 45%;
+    --size_cirle_social_net: 5vw
+}
+
+.section_sign_in {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+    align-items: center;
+}
+
+.section_sign_in div img {
+    height: 100vh;
+    width: 100%;
+}
+
+.form {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 60%;
+    height: 60%;
+
+}
+
+.p_register {
+    color: black;
+    font-size: 1.5vw;
+    margin: 0;
+}
+
+.form input {
+    margin: 0.7vw 0 0.7vw 0;
+    height: 50%;
+    border: 1px solid gray;
+    border-radius: 0.7rem;
+}
+
+.form input::placeholder {
+    padding-left: 0.5vw;
+}
+
+.btn {
+    background-color: #0062FF;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 0.7rem;
+}
+
+.btn:active {
+    background-color: rgb(1, 63, 128);
+    color: #d8d8d8;
+}
+
+.or {
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    color: grey;
+    position: relative;
+}
+
+.or::after,
+.or::before {
+    content: "";
+    position: absolute;
+    top: 51%;
+    right: 0;
+    background-color: #857f7d71;
+    height: 2px;
+    width: var(--width_line_or);
+    transform: translate(0, -51%);
+}
+
+.or::before {
+    left: 0;
+}
+
+.social_entrance {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 50%;
+    grid-column-gap: 1vw;
+    justify-items: center;
+    align-items: center;
+}
+
+.social_entrance button {
+    height: var(--size_cirle_social_net);
+    width: var(--size_cirle_social_net);
+    border-radius: 50%;
+    border: none;
+    background-color: #d8d8d8;
+}
+
+.social_entrance button img {
+    width: 50%;
+    height: 70%;
+}
+
+.text_quest_accaunt {
+    color: gray;
+}
+
+.text_quest_accaunt a {
+    color: #0062FF;
+}
