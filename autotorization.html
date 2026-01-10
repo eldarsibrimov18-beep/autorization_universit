@@ -9,12 +9,21 @@
 </head>
 
 <body>
-   <section class="section_sign_in">
+   <section class="section">
       <form date-form class="form">
          <p class="p_register">Авторизоваться</p>
-         <input type="text" placeholder="login">
-         <input type="password" placeholder="password">
-         <button type="submit" class="btn" date-btn-form>Зарегистрироваться</button>
+
+         <div class="input_group">
+            <label for="login">*Логин</label>
+            <input required type="text" id="login" name="login" placeholder="login">
+         </div>
+
+         <div class="input_group">
+            <label for="password">*Пароль</label>
+            <input required type="password" id="password" name="password" placeholder="password">
+         </div>
+
+         <button type="submit" class="btn" date-btn-form>Войти</button>
          <p class="or">или</p>
          <div class="social_entrance">
             <button> <img src="icon/google.png" alt=""></button>
@@ -23,25 +32,37 @@
          </div>
          <p class="text_quest_accaunt">У вас нет аккаунта <a href="./registration">Зарегистрируйтесь</a></p>
       </form>
-
-
-
       <div class="img">
          <img src="img/котик.jpg" alt="">
       </div>
    </section>
    <script>
       const form = document.querySelector("[date-form]")
-      const btn = document.querySelector("[ date-btn-form]")
-      btn.addEventListener("click", async (event) => {
-         event.preventDefault()
-         const formdata = new FormData(form)
-         const response = await fetch('/registration', {
-            method: 'GET'
-         });
-
-         const result = await response.json();
-         console.log(result);
+      form.addEventListener("submit", async (event) => {
+         try {
+            event.preventDefault()
+            const formDate = new FormData(form)
+            const date = Object.fromEntries(formDate.entries());
+            const respone = await fetch("/autotorization", {
+               method: "POST",
+               headers: {
+                  "Content-Type": "application/json",
+               },
+               body: JSON.stringify(date)
+            })
+            if (!respone.ok) {
+               if (respone.status === 429) {
+                  const textError = await respone.text()
+                  alert(textError)
+                  return
+               } else {
+                  alert("Произошла какая-то ошибка, повторите позже")
+               }
+            }
+         } catch (error) {
+            console.log("Ошибка сети:", error)
+            alert("Ошибка сети: не удалось связаться с сервером");
+         }
       })
 
    </script>

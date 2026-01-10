@@ -1,37 +1,197 @@
-<!DOCTYPE html>
-<html lang="en">
+<DOCUMENT filename="registration.html">
+   <!DOCTYPE html>
+   <html lang="en">
 
-<head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Document</title>
-   <link rel="stylesheet" href="css/style.css">
-</head>
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Document</title>
+      <link rel="stylesheet" href="css/style.css">
+   </head>
 
-<body>
-   <section class="section_sign_in">
+   <body>
+      <section class="section">
 
-      <div class="img">
-         <img src="img/котик.jpg" alt="">
-      </div>
-
-      <form class="form">
-         <p class="p_register">Зарегистрироваться</p>
-         <input type="text" placeholder="login">
-         <input type="email" placeholder="email">
-         <input type="password" placeholder="password">
-         <input type="password" placeholder="repeat_password">
-
-         <button type="submit" class="btn">Зарегистрироваться</button>
-         <p class="or">или</p>
-         <div class="social_entrance">
-            <button> <img src="icon/google.png" alt=""></button>
-            <button> <img src="icon/vk.png" alt=""></button>
-            <!-- <button> <img src="icon/gos_yslygu.png" alt=""></button> -->
+         <div class="img">
+            <img src="img/котик.jpg" alt="">
          </div>
-         <p class="text_quest_accaunt">Уже имеете аккаунт? <a href="./autotorization">Войдите</a></p>
-      </form>
-   </section>
-</body>
 
-</html>
+         <form class="form" date-form>
+            <p class="p_register">Зарегистрироваться</p>
+            <div class="input_group">
+               <label for="login">*Логин</label>
+               <input required type="text" id="login" name="login" placeholder="login">
+            </div>
+            <div class="input_group">
+               <label for="email">*Почта</label>
+               <input required type="email" id="email" name="email" placeholder="email">
+            </div>
+            <div class="input_group">
+               <label for="telephon">*номер телефона</label>
+               <input required type="tel" id="telephon" name="номер телефона" placeholder="номер телефона">
+            </div>
+            <div class="input_group">
+               <label for="password">*пароль</label>
+               <input required minlength="8" type="password" id="password" name="password" placeholder="password">
+            </div>
+            <div class="input_group">
+               <label for="repeat_password">*Повторить пароль</label>
+               <input required minlength="8" type="password" id="repeat_password" name="repeat_password"
+                  placeholder="repeat_password">
+            </div>
+            <button type="submit" class="btn" date-btn-form>Зарегистрироваться</button>
+            <p class="or">или</p>
+            <div class="social_entrance">
+               <button> <img src="icon/google.png" alt=""></button>
+               <button> <img src="icon/vk.png" alt=""></button>
+               <!-- <button> <img src="icon/gos_yslygu.png" alt=""></button> -->
+            </div>
+            <p class="text_quest_accaunt">Уже имеете аккаунт? <a href="./autotorization">Войдите</a></p>
+         </form>
+      </section>
+      <script>
+         const form = document.querySelector("[date-form]");
+
+         // Функции валидации
+         function validateLogin(value) {
+            return value.trim().length >= 2;
+         }
+
+         function validateEmail(value) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(value);
+         }
+
+         function validatePhone(value) {
+            const phoneRegex = /^\+?[\d\s()-]{7,15}$/; // Простая проверка на номер телефона (можно адаптировать)
+            return phoneRegex.test(value);
+         }
+
+         function validatePassword(value) {
+            if (value.length < 8) return false;
+            // Требования: хотя бы одна заглавная, строчная, цифра и спецсимвол
+            const hasUpper = /[A-Z]/.test(value);
+            const hasLower = /[a-z]/.test(value);
+            const hasDigit = /\d/.test(value);
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(value);
+            return hasUpper && hasLower && hasDigit && hasSpecial;
+         }
+
+         function validateRepeatPassword(value, passwordValue) {
+            return value === passwordValue;
+         }
+
+         // Функция для изменения стилей
+         function setInvalid(input, label) {
+            input.style.borderColor = 'red';
+            label.style.color = 'red';
+         }
+
+         function setValid(input, label) {
+            input.style.borderColor = ''; // Возврат к исходному (из CSS)
+            label.style.color = ''; // Возврат к исходному
+         }
+
+         // Обработчики blur для каждого input
+         const inputs = form.querySelectorAll('input');
+         inputs.forEach(input => {
+            input.addEventListener('blur', () => {
+               const label = input.previousElementSibling; // Предполагаем, что label перед input
+               const value = input.value;
+               let isValid = false;
+
+               switch (input.id) {
+                  case 'login':
+                     isValid = validateLogin(value);
+                     break;
+                  case 'email':
+                     isValid = validateEmail(value);
+                     break;
+                  case 'telephon':
+                     isValid = validatePhone(value);
+                     break;
+                  case 'password':
+                     isValid = validatePassword(value);
+                     break;
+                  case 'repeat_password':
+                     const passwordValue = document.getElementById('password').value;
+                     isValid = validateRepeatPassword(value, passwordValue);
+                     break;
+               }
+
+               if (!isValid && value.trim() !== '') { // Не показывать ошибку, если поле пустое (required обработает браузер)
+                  setInvalid(input, label);
+               } else {
+                  setValid(input, label);
+               }
+            });
+         });
+
+         form.addEventListener("submit", async (event) => {
+            event.preventDefault(); // Всегда предотвращаем, чтобы проверить валидацию
+
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            // Клиентская валидация перед отправкой
+            let hasError = false;
+
+            if (!validateLogin(data.login)) {
+               alert("Логин должен быть не менее 2 символов");
+               hasError = true;
+            }
+
+            if (!validateEmail(data.email)) {
+               alert("Введите корректный email");
+               hasError = true;
+            }
+
+            if (!validatePhone(data['номер телефона'])) {
+               alert("Введите корректный номер телефона");
+               hasError = true;
+            }
+
+            if (!validatePassword(data.password)) {
+               alert("Пароль должен быть не менее 8 символов и содержать заглавные/строчные буквы, цифры и спецсимволы");
+               hasError = true;
+            }
+
+            if (data.password !== data.repeat_password) {
+               alert("Пароли не совпадают");
+               hasError = true;
+            }
+
+            if (hasError) return;
+
+            try {
+               const response = await fetch("/registration", {
+                  method: "POST",
+                  headers: {
+                     "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify(data)
+               });
+
+               if (!response.ok) {
+                  if (response.status === 400) {
+                     const errorData = await response.json();
+                     alert("Ошибка: " + errorData.errors[0].msg);
+                  } else if (response.status === 429) {
+                     const textError = await response.text();
+                     alert(textError);
+                  } else {
+                     alert("Произошла какая-то ошибка, повторите позже");
+                  }
+                  return;
+               }
+
+               alert("Успешная регистрация"); // Или редирект, если нужно
+            } catch (error) {
+               alert("Ошибка сети: " + error.message);
+            }
+         });
+      </script>
+   </body>
+
+   </html>
+</DOCUMENT>

@@ -9,83 +9,99 @@ module.exports = (sequelize) => {
         last_name: {
             type: DataTypes.STRING,
             allowNull: false,
-            notEmpty: true
-        }, first_name: {
+            validate: {
+                notEmpty: true
+            }
+        },
+        first_name: {
             type: DataTypes.STRING,
             allowNull: false,
-            notEmpty: true
-        }, middle_name: {
+            validate: {
+                notEmpty: true
+            }
+        },
+        middle_name: {
             type: DataTypes.STRING,
-            allowNull: false,
-            notEmpty: true
-        }, passport_number: {
+            allowNull: true
+        },
+        passport_number: {
             type: DataTypes.INTEGER,
-            allowNull: false,
-            notEmpty: true
-        }, passport_series: {
+            allowNull: false
+        },
+        passport_series: {
             type: DataTypes.INTEGER,
-            allowNull: false,
-            notEmpty: true
-        }, passport_unit_code: {
+            allowNull: false
+        },
+        passport_unit_code: {
             type: DataTypes.INTEGER,
-            allowNull: false,
-            notEmpty: true
-        }, passport_date_issues: {
-            type: DataTypes.DATE,
-            allowNull: false,
-            notEmpty: true
-        }, snils: {
-            type: DataTypes.INTEGER,
-            allowNull: false,
-            notEmpty: true
-        }, type_of_certificate_diploma: {
+            allowNull: false
+        },
+        passport_date_issues: {
+            type: DataTypes.DATEONLY,
+            allowNull: false
+        },
+        snils: {
             type: DataTypes.STRING,
             allowNull: false,
-            notEmpty: true
-        }, the_need_for_a_dormitory: {
+            validate: {
+                notEmpty: true
+            }
+        },
+        type_of_certificate_diploma: {
             type: DataTypes.STRING,
             allowNull: false,
-            notEmpty: true
-        }, gender: {
+            validate: {
+                notEmpty: true
+            }
+        },
+        the_need_for_a_dormitory: {
             type: DataTypes.STRING,
             allowNull: false,
-            notEmpty: true
-        }, residential_address: {
+            validate: {
+                notEmpty: true
+            }
+        },
+        gender: {
             type: DataTypes.STRING,
             allowNull: false,
-            notEmpty: true
-        }, registration_address: {
+            validate: {
+                notEmpty: true
+            }
+        },
+        residential_address: {
             type: DataTypes.STRING,
             allowNull: false,
-            notEmpty: true
-        }, phone: {
+            validate: {
+                notEmpty: true
+            }
+        },
+        registration_address: {
             type: DataTypes.STRING,
             allowNull: false,
-            notEmpty: true
-        }, email: {
+            validate: {
+                notEmpty: true
+            }
+        },
+        phone: {
             type: DataTypes.STRING,
             allowNull: false,
-            notEmpty: true
-        }, completed_educational_institution_one: {
+            validate: {
+                notEmpty: true
+            }
+        },
+        email: {
             type: DataTypes.STRING,
             allowNull: false,
-            notEmpty: true
-        }, completed_educational_institution_two: {
+            validate: {
+                notEmpty: true
+            }
+        },
+        source_of_information: {
             type: DataTypes.STRING,
             allowNull: false,
-            notEmpty: true
-        }, links_to_social_networks_1: {
-            type: DataTypes.STRING,
-            allowNull: false,
-            notEmpty: true
-        }, links_to_social_networks_2: {
-            type: DataTypes.STRING,
-            allowNull: false,
-            notEmpty: true
-        }, source_of_information: {
-            type: DataTypes.STRING,
-            allowNull: false,
-            notEmpty: true
+            validate: {
+                notEmpty: true
+            }
         }
     }, {
         timestamps: false,

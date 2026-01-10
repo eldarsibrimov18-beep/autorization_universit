@@ -1,41 +1,45 @@
-const { Sequelize, DataTypes } = require('sequelize');
-
+const { DataTypes } = require("sequelize");
 module.exports = (sequelize) => {
-    // Model for `admission_of_the_applicant`
-    const AdmissionOfTheApplicant = sequelize.define('AdmissionOfTheApplicant', {
+    return sequelize.define("admission_of_the_applicant", {
         id_admission: {
             type: DataTypes.INTEGER,
-            primaryKey: true,
             autoIncrement: true,
-            allowNull: false,
+            primaryKey: true,
         },
         id_application: {
             type: DataTypes.INTEGER,
-            allowNull: false,
+            allowNull: true
         },
         id_certificate: {
             type: DataTypes.INTEGER,
-            allowNull: true,
+            allowNull: false
         },
         id_result: {
             type: DataTypes.INTEGER,
-            allowNull: true,
+            allowNull: false
         },
         form_of_education: {
-            type: DataTypes.STRING(255),
-            allowNull: true,
+            type: DataTypes.STRING,
+            allowNull: false,
+            validate: {
+                notEmpty: true
+            }
         },
         basis_of_admission: {
-            type: DataTypes.STRING(255),
-            allowNull: true,
+            type: DataTypes.STRING,
+            allowNull: false,
+            validate: {
+                notEmpty: true
+            }
         },
         enrolled: {
             type: DataTypes.ENUM('Да', 'Нет'),
-            allowNull: true,
-        },
+            allowNull: false,
+            defaultValue: 'Нет'
+        }
     }, {
         timestamps: false,
         underscored: true,
-        tableName: 'admission_of_the_applicant',
-    });
+        tableName: 'admission_of_the_applicant'
+    })
 }
