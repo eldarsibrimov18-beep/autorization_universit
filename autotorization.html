@@ -4,67 +4,136 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Document</title>
+   <title>Регистрация</title>
    <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
 <body>
    <section class="section">
-      <form date-form class="form">
-         <p class="p_register">Авторизоваться</p>
 
+
+      <form class="form" date-form>
+         <p class="p_register">Войти</p>
          <div class="input_group">
-            <label for="login">*Логин</label>
+            <label for="login" data-original="*login">*Логин</label>
             <input required type="text" id="login" name="login" placeholder="login">
          </div>
-
          <div class="input_group">
             <label for="password">*Пароль</label>
-            <input required type="password" id="password" name="password" placeholder="password">
+            <div class="password-wrapper">
+               <input required minlength="8" type="password" id="password" name="password" placeholder="password">
+               <i class="fa-solid fa-eye-slash" id="togglePassword"></i>
+            </div>
          </div>
-
-         <button type="submit" class="btn" date-btn-form>Войти</button>
-         <p class="or">или</p>
-         <div class="social_entrance">
-            <button> <img src="icon/google.png" alt=""></button>
-            <button> <img src="icon/vk.png" alt=""></button>
-            <!-- <button> <img src="icon/gos_yslygu.png" alt=""></button> -->
+         <button type="submit" class="btn" date-btn-form>Зарегистрироваться</button>
+         <div style="display: flex;">
+            <p class="text_quest_accaunt">
+               <a href="#" id="forgot-password">Забыли пароль? </a>
+            </p>
+            <p class="text_quest_accaunt"> Не имеете аккаунт? <a href="./registration">Зарегистрируйтесь</a></p>
          </div>
-         <p class="text_quest_accaunt">У вас нет аккаунта <a href="./registration">Зарегистрируйтесь</a></p>
       </form>
       <div class="img">
-         <img src="img/котик.jpg" alt="">
+         <img src="/img/fon.png" alt="">
       </div>
+
    </section>
    <script>
-      const form = document.querySelector("[date-form]")
+      const form = document.querySelector(".form");
+      const inputs = form.querySelectorAll("input");
+      const forgotPasswor = document.querySelector("#forgot-password")
+      const togglePassword = document.querySelector('#togglePassword');
+      const password = document.querySelector('#password');
+
+      // Функция для сброса стилей до исходных
+      function resetErrorStyles() {
+         inputs.forEach(input => {
+            const group = input.closest('.input_group');
+            const label = group ? group.querySelector('label') : null;
+
+            input.style.borderColor = "gray";
+            if (label) {
+               label.style.color = "gray";
+               // Восстанавливаем текст из data-original (у вас он прописан в HTML)
+               const original = label.getAttribute("data-original");
+               if (original) label.innerText = original;
+            }
+         });
+      }
+
+      // Функция для установки стилей ошибки
+      function setErrorStyles() {
+         inputs.forEach(input => {
+            const group = input.closest('.input_group');
+            const label = group ? group.querySelector('label') : null;
+
+            input.style.borderColor = "red";
+            if (label) {
+               label.style.color = "red";
+               const originalText = label.getAttribute("data-original") || label.innerText;
+               label.innerText = originalText + " Введена неверная почта или пароль";
+            }
+         });
+      }
+      // Снимаем ошибку, как только пользователь начал что-то исправлять
+      inputs.forEach(input => {
+         input.addEventListener("input", resetErrorStyles);
+      });
+
       form.addEventListener("submit", async (event) => {
+         event.preventDefault();
+
+         const formData = new FormData(form);
+         const data = Object.fromEntries(formData.entries());
+
          try {
-            event.preventDefault()
-            const formDate = new FormData(form)
-            const date = Object.fromEntries(formDate.entries());
-            const respone = await fetch("/autotorization", {
+            const response = await fetch("/autotorization", {
                method: "POST",
-               headers: {
-                  "Content-Type": "application/json",
-               },
-               body: JSON.stringify(date)
-            })
-            if (!respone.ok) {
-               if (respone.status === 429) {
-                  const textError = await respone.text()
-                  alert(textError)
-                  return
-               } else {
-                  alert("Произошла какая-то ошибка, повторите позже")
-               }
+               credentials: 'include',
+               headers: { "Content-Type": "application/json" },
+               body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+               // Если вход успешен — перенаправляем
+               window.location.href = "/site_oktagon";
+            } else {
+               // Если ошибка (401 или 400) — красим в красный
+               setErrorStyles();
             }
          } catch (error) {
-            console.log("Ошибка сети:", error)
-            alert("Ошибка сети: не удалось связаться с сервером");
+            console.error("Ошибка сети:", error);
+            alert("Проблема с соединением");
          }
-      })
+      });
 
+      forgotPasswor.addEventListener("click", async (event) => {
+         const email = prompt("Введите вашу почту для сброса пароля:");
+         if (!email) return;
+
+         const respone = await fetch("/forgot-password", {
+            method: "post",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email })
+         })
+         if (!respone.ok) {
+            const error = await respone.json()
+            alert(`${error.error}`)
+            return
+         }
+         const result = await respone.json()
+         alert(result.message)
+      })
+      togglePassword.addEventListener('click', function () {
+         // Переключаем тип поля
+         const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+         password.setAttribute('type', type);
+
+         // Переключаем иконку (глаз / перечеркнутый глаз)
+         this.classList.toggle('fa-eye');
+         this.classList.toggle('fa-eye-slash');
+      });
    </script>
 </body>
 

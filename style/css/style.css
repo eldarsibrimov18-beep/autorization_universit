@@ -4,6 +4,8 @@ html {
     border: none;
     padding: 0;
     display: block;
+    height: 100vh;
+    width: 100vw;
 }
 
 :root {
@@ -16,9 +18,10 @@ html {
     grid-template-columns: repeat(2, 1fr);
     justify-items: center;
     align-items: center;
+
 }
 
-.section div img {
+.section img {
     height: 100vh;
     width: 100%;
 }
@@ -41,8 +44,6 @@ html {
     display: grid;
     grid-template-columns: 1fr;
     align-items: end;
-
-
 }
 
 .form input {
@@ -131,4 +132,89 @@ html {
 
 .text_quest_accaunt a {
     color: #0062FF;
+}
+
+.size_role {
+    height: 1.7vw;
+    width: 100%;
+}
+
+.form input {
+    transition: red 0.3s ease;
+    outline: none;
+}
+
+.form label {
+    transition: red 0.3s ease;
+    font-size: 0.9vw;
+}
+
+.form input:focus {
+    border-color: #0062FF;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 40px !important;
+}
+
+.password-wrapper i {
+    position: absolute;
+    right: 15px;
+    cursor: pointer;
+    color: gray;
+    font-size: 1.1vw;
+    transition: color 0.3s;
+}
+
+.password-wrapper i:hover {
+    color: #0062FF;
+}
+
+
+.new_password_section {
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f4f7f9;
+}
+
+.new_password_form {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 20vw;
+}
+
+.new_password_input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.new_password_button {
+    padding: 10px;
+    background: #0062FF;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    border-radius: 4px;
+}
+
+.new_password_button:hover {
+    background: #0056e0;
 }

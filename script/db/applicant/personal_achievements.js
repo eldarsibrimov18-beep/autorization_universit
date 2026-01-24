@@ -1,37 +1,42 @@
 const { DataTypes } = require("sequelize");
 module.exports = (sequelize) => {
-    return sequelize.define("personal_achievements", {
+    return sequelize.define("PersonalAchievement", {
         id_achievements: {
-            type: DataTypes.INTEGER,
+            type: DataTypes.BIGINT,
+            allowNull: false,
+            defaultValue: null,
             autoIncrement: true,
-            primaryKey: true,
+            primaryKey: true
         },
         id_application: {
-            type: DataTypes.INTEGER,
-            allowNull: false
+            type: DataTypes.BIGINT,
+            allowNull: false,
+            defaultValue: null
         },
         name_achievements: {
-            type: DataTypes.STRING,
+            type: DataTypes.STRING(255),
             allowNull: false,
+            defaultValue: null,
             validate: {
                 notEmpty: true
             }
         },
         score_achievements: {
-            type: DataTypes.INTEGER,
+            type: DataTypes.BIGINT,
             allowNull: false,
             defaultValue: 0
         },
         document_url: {
-            type: DataTypes.STRING,
+            type: DataTypes.STRING(255),
             allowNull: false,
+            defaultValue: null,
             validate: {
                 notEmpty: true
             }
-        }
+        },
     }, {
         timestamps: false,
         underscored: true,
         tableName: 'personal_achievements'
-    })
-}
+    });
+};

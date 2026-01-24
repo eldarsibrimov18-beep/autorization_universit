@@ -1,50 +1,77 @@
 const { DataTypes } = require("sequelize");
 module.exports = (sequelize) => {
-    return sequelize.define("employer_staff", {
+    return sequelize.define("EmployerStaff", {
         id_staff: {
-            type: DataTypes.INTEGER,
+            type: DataTypes.BIGINT,
+            allowNull: false,
+            defaultValue: null,
             autoIncrement: true,
-            primaryKey: true,
+            primaryKey: true
         },
         id_employer: {
-            type: DataTypes.INTEGER,
-            allowNull: false
+            type: DataTypes.BIGINT,
+            allowNull: true,
+            defaultValue: null
         },
         first_name: {
-            type: DataTypes.STRING,
-            allowNull: false,
-            validate: {
-                notEmpty: true
-            }
+            type: DataTypes.STRING(100),
+            allowNull: true,
+            defaultValue: null
+        }, first_name: {
+            type: DataTypes.STRING(100),
+            allowNull: true,
+            defaultValue: null
         },
         last_name: {
-            type: DataTypes.STRING,
-            allowNull: false,
-            validate: {
-                notEmpty: true
-            }
+            type: DataTypes.STRING(100),
+            allowNull: true,
+            defaultValue: null
         },
         middle_name: {
-            type: DataTypes.STRING,
-            allowNull: true
+            type: DataTypes.STRING(100),
+            allowNull: true,
+            defaultValue: null
+        },
+        phone: {
+            type: DataTypes.STRING(20),
+            allowNull: true,
+            defaultValue: null
         },
         email: {
-            type: DataTypes.STRING,
+            type: DataTypes.STRING(100),
             allowNull: false,
+            defaultValue: null,
             validate: {
-                notEmpty: true
+                notEmpty: true,
+                isEmail: true
             }
         },
         password_hash: {
-            type: DataTypes.STRING,
+            type: DataTypes.STRING(255),
             allowNull: false,
+            defaultValue: null,
             validate: {
                 notEmpty: true
             }
-        }
+        },
+        token: {
+            type: DataTypes.STRING(255),
+            allowNull: true,
+            defaultValue: null,
+
+        }, token_created_at: {
+            type: DataTypes.DATE,
+            allowNull: true,
+            defaultValue: null
+        },
+        is_verified: {
+            type: DataTypes.BOOLEAN,
+            allowNull: true,
+            defaultValue: false
+        },
     }, {
         timestamps: false,
         underscored: true,
         tableName: 'employer_staff'
-    })
-}
+    });
+};

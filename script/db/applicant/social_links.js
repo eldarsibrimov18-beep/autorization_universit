@@ -1,29 +1,37 @@
 const { DataTypes } = require("sequelize");
 module.exports = (sequelize) => {
-    return sequelize.define("social_links", {
+    return sequelize.define("SocialLink", {
         id_social_links: {
-            type: DataTypes.INTEGER,
+            type: DataTypes.BIGINT,
+            allowNull: false,
+            defaultValue: null,
             autoIncrement: true,
-            primaryKey: true,
+            primaryKey: true
         },
         entity_id: {
-            type: DataTypes.INTEGER,
-            allowNull: false
+            type: DataTypes.BIGINT,
+            allowNull: false,
+            defaultValue: null
         },
         entity_type: {
-            type: DataTypes.ENUM('applicant','guardian'),
-            allowNull: false
-        },
-        link_url: {
-            type: DataTypes.STRING,
+            type: DataTypes.ENUM('applicant', 'guardian'),
             allowNull: false,
+            defaultValue: null,
             validate: {
                 notEmpty: true
             }
-        }
+        },
+        link_url: {
+            type: DataTypes.STRING(255),
+            allowNull: false,
+            defaultValue: null,
+            validate: {
+                notEmpty: true
+            }
+        },
     }, {
         timestamps: false,
         underscored: true,
         tableName: 'social_links'
-    })
-}
+    });
+};

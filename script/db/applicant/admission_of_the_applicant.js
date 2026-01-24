@@ -1,33 +1,40 @@
 const { DataTypes } = require("sequelize");
 module.exports = (sequelize) => {
-    return sequelize.define("admission_of_the_applicant", {
+    return sequelize.define("AdmissionOfTheApplicant", {
         id_admission: {
-            type: DataTypes.INTEGER,
+            type: DataTypes.BIGINT,
+            allowNull: false,
+            defaultValue: null,
             autoIncrement: true,
-            primaryKey: true,
+            primaryKey: true
         },
         id_application: {
-            type: DataTypes.INTEGER,
-            allowNull: true
+            type: DataTypes.BIGINT,
+            allowNull: true,
+            defaultValue: null
         },
         id_certificate: {
-            type: DataTypes.INTEGER,
-            allowNull: false
+            type: DataTypes.BIGINT,
+            allowNull: false,
+            defaultValue: null
         },
         id_result: {
-            type: DataTypes.INTEGER,
-            allowNull: false
+            type: DataTypes.BIGINT,
+            allowNull: false,
+            defaultValue: null
         },
         form_of_education: {
-            type: DataTypes.STRING,
+            type: DataTypes.STRING(255),
             allowNull: false,
+            defaultValue: null,
             validate: {
                 notEmpty: true
             }
         },
         basis_of_admission: {
-            type: DataTypes.STRING,
+            type: DataTypes.STRING(255),
             allowNull: false,
+            defaultValue: null,
             validate: {
                 notEmpty: true
             }
@@ -35,11 +42,14 @@ module.exports = (sequelize) => {
         enrolled: {
             type: DataTypes.ENUM('Да', 'Нет'),
             allowNull: false,
-            defaultValue: 'Нет'
-        }
+            defaultValue: 'Нет',
+            validate: {
+                notEmpty: true
+            }
+        },
     }, {
         timestamps: false,
         underscored: true,
         tableName: 'admission_of_the_applicant'
-    })
-}
+    });
+};

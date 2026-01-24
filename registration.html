@@ -1,197 +1,197 @@
-<DOCUMENT filename="registration.html">
-   <!DOCTYPE html>
-   <html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 
-   <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Document</title>
-      <link rel="stylesheet" href="css/style.css">
-   </head>
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Document</title>
+   <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.15.0/build/css/intlTelInput.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
 
-   <body>
-      <section class="section">
+<body>
+   <section class="section">
 
-         <div class="img">
-            <img src="img/котик.jpg" alt="">
+      <img src="/img/fon.png" alt="">
+      <form class="form" date-form="">
+         <p class="p_register">Зарегистрироваться</p>
+         <div class="input_group">
+            <label for="login">*Логин</label>
+            <input required type="text" id="login" name="login" placeholder="login">
+         </div>
+         <div class="input_group">
+            <label for="email">*Почта</label>
+            <input required type="email" id="email" name="email" placeholder="email">
+         </div>
+         <div class="input_group ">
+            <label for="phone">*Номер телефона</label>
+            <input required type="tel" id="phone" name="phone" placeholder="">
+         </div>
+         <div class="input_group select_role">
+            <label for="role">Выберите роль</label>
+            <select name="role" id="role" class="size_role">
+               <option value="">--</option>
+               <option value="applicant">Аббитуриент</option>
+               <option value="universiti_staff">Работник университета</option>
+               <option value="employer_staff">Работник работадателя</option>
+            </select>
+         </div>
+         <div class="input_group">
+            <label for="password">*Пароль</label>
+            <div class="password-wrapper">
+               <input required minlength="8" type="password" id="password" name="password" placeholder="Пароль">
+               <i class="fa-solid fa-eye-slash" onclick="togglePassword('password', this)"></i>
+            </div>
          </div>
 
-         <form class="form" date-form>
-            <p class="p_register">Зарегистрироваться</p>
-            <div class="input_group">
-               <label for="login">*Логин</label>
-               <input required type="text" id="login" name="login" placeholder="login">
+         <div class="input_group">
+            <label for="confirm_password">*Повторите пароль</label>
+            <div class="password-wrapper">
+               <input required type="password" id="confirm_password" name="confirm_password"
+                  placeholder="Повторите пароль">
+               <i class="fa-solid fa-eye-slash" onclick="togglePassword('confirm_password', this)"></i>
             </div>
-            <div class="input_group">
-               <label for="email">*Почта</label>
-               <input required type="email" id="email" name="email" placeholder="email">
-            </div>
-            <div class="input_group">
-               <label for="telephon">*номер телефона</label>
-               <input required type="tel" id="telephon" name="номер телефона" placeholder="номер телефона">
-            </div>
-            <div class="input_group">
-               <label for="password">*пароль</label>
-               <input required minlength="8" type="password" id="password" name="password" placeholder="password">
-            </div>
-            <div class="input_group">
-               <label for="repeat_password">*Повторить пароль</label>
-               <input required minlength="8" type="password" id="repeat_password" name="repeat_password"
-                  placeholder="repeat_password">
-            </div>
-            <button type="submit" class="btn" date-btn-form>Зарегистрироваться</button>
-            <p class="or">или</p>
-            <div class="social_entrance">
-               <button> <img src="icon/google.png" alt=""></button>
-               <button> <img src="icon/vk.png" alt=""></button>
-               <!-- <button> <img src="icon/gos_yslygu.png" alt=""></button> -->
-            </div>
-            <p class="text_quest_accaunt">Уже имеете аккаунт? <a href="./autotorization">Войдите</a></p>
-         </form>
-      </section>
+         </div>
+         <button type="submit" class="btn" date-btn-form="">Зарегистрироваться</button>
+         <p class="text_quest_accaunt">Уже имеете аккаунт? <a href="./autotorization">Войдите</a></p>
+      </form>
+
+      <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.15.0/build/js/intlTelInput.min.js"></script>
       <script>
          const form = document.querySelector("[date-form]");
+         const phoneInput = document.querySelector("#phone");
 
-         // Функции валидации
-         function validateLogin(value) {
-            return value.trim().length >= 2;
+         // --- ФУНКЦИЯ ПЕРЕКЛЮЧЕНИЯ ПАРОЛЯ ---
+         function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isPassword = input.type === "password";
+            input.type = isPassword ? "text" : "password";
+            icon.classList.toggle('fa-eye', isPassword);
+            icon.classList.toggle('fa-eye-slash', !isPassword);
          }
 
-         function validateEmail(value) {
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return emailRegex.test(value);
+         // --- НАСТРОЙКА ТЕЛЕФОНА (intl-tel-input) ---
+         const iti = window.intlTelInput(phoneInput, {
+            initialCountry: "ru",
+            utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@25.15.0/build/js/utils.js",
+            separateDialCode: true,
+            allowDropdown: false,
+         });
+
+         phoneInput.addEventListener('input', function (e) {
+            let x = e.target.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+            if (!x[1]) { e.target.value = ''; return; }
+            let formatted = x[1] + (x[2] ? ' ' + x[2] : '') + (x[3] ? ' ' + x[3] : '') + (x[4] ? '-' + x[4] : '');
+            e.target.value = formatted;
+         });
+
+         // --- ВАЛИДАЦИЯ ---
+         // Изменено: Удалена проверка password на клиенте, чтобы проверял только сервер.
+         const validationRules = {
+            login: {
+               pattern: /^[a-zA-Zа-яА-ЯёЁ][a-zA-Zа-яА-ЯёЁ0-9_]*$/,
+               errorText: " должен начинаться с буквы и не содержать спецсимволы"
+            },
+            email: {
+               pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+               errorText: " введите корректный адрес почты"
+            },
+            phone: {
+               pattern: /^\d{3}\s\d{3}\s\d{2}-\d{2}$/,
+               errorText: " введите полный номер телефона"
+            }
+         };
+
+         function toggleError(input, isValid, message = "") {
+            const group = input.closest('.input_group');
+            const label = group ? group.querySelector('label') : null;
+            if (!label) return;
+
+            if (!label.hasAttribute("data-original")) {
+               label.setAttribute("data-original", label.innerText);
+            }
+
+            const originalText = label.getAttribute("data-original");
+
+            if (!isValid) {
+               input.style.borderColor = "red";
+               label.style.color = "red";
+               label.innerText = originalText + " " + message;
+               input.classList.add("input-error");
+            } else {
+               input.style.borderColor = "gray";
+               label.style.color = "gray";
+               label.innerText = originalText;
+               input.classList.remove("input-error");
+            }
          }
 
-         function validatePhone(value) {
-            const phoneRegex = /^\+?[\d\s()-]{7,15}$/; // Простая проверка на номер телефона (можно адаптировать)
-            return phoneRegex.test(value);
-         }
+         // Инициализация валидации (только для login, email, phone)
+         Object.keys(validationRules).forEach(id => {
+            const input = document.getElementById(id);
+            if (!input) return;
 
-         function validatePassword(value) {
-            if (value.length < 8) return false;
-            // Требования: хотя бы одна заглавная, строчная, цифра и спецсимвол
-            const hasUpper = /[A-Z]/.test(value);
-            const hasLower = /[a-z]/.test(value);
-            const hasDigit = /\d/.test(value);
-            const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(value);
-            return hasUpper && hasLower && hasDigit && hasSpecial;
-         }
+            input.addEventListener("blur", () => {
+               const rule = validationRules[id];
+               const isValid = rule.pattern.test(input.value);
+               toggleError(input, isValid, rule.errorText);
+            });
 
-         function validateRepeatPassword(value, passwordValue) {
-            return value === passwordValue;
-         }
-
-         // Функция для изменения стилей
-         function setInvalid(input, label) {
-            input.style.borderColor = 'red';
-            label.style.color = 'red';
-         }
-
-         function setValid(input, label) {
-            input.style.borderColor = ''; // Возврат к исходному (из CSS)
-            label.style.color = ''; // Возврат к исходному
-         }
-
-         // Обработчики blur для каждого input
-         const inputs = form.querySelectorAll('input');
-         inputs.forEach(input => {
-            input.addEventListener('blur', () => {
-               const label = input.previousElementSibling; // Предполагаем, что label перед input
-               const value = input.value;
-               let isValid = false;
-
-               switch (input.id) {
-                  case 'login':
-                     isValid = validateLogin(value);
-                     break;
-                  case 'email':
-                     isValid = validateEmail(value);
-                     break;
-                  case 'telephon':
-                     isValid = validatePhone(value);
-                     break;
-                  case 'password':
-                     isValid = validatePassword(value);
-                     break;
-                  case 'repeat_password':
-                     const passwordValue = document.getElementById('password').value;
-                     isValid = validateRepeatPassword(value, passwordValue);
-                     break;
-               }
-
-               if (!isValid && value.trim() !== '') { // Не показывать ошибку, если поле пустое (required обработает браузер)
-                  setInvalid(input, label);
-               } else {
-                  setValid(input, label);
-               }
+            input.addEventListener("input", () => {
+               toggleError(input, true);
             });
          });
 
+         // Отправка формы
          form.addEventListener("submit", async (event) => {
-            event.preventDefault(); // Всегда предотвращаем, чтобы проверить валидацию
+            event.preventDefault();
+
+            const passInput = document.getElementById('password');
+            const confirmInput = document.getElementById('confirm_password');
+            const pass = passInput.value;
+            const confirm = confirmInput.value;
+
+            // Простая проверка на совпадение остается на клиенте для удобства
+            if (pass !== confirm) {
+               alert("Пароли не совпадают");
+               return;
+            }
 
             const formData = new FormData(form);
             const data = Object.fromEntries(formData.entries());
 
-            // Клиентская валидация перед отправкой
-            let hasError = false;
-
-            if (!validateLogin(data.login)) {
-               alert("Логин должен быть не менее 2 символов");
-               hasError = true;
+            let rawDigits = phoneInput.value.replace(/\D/g, "");
+            if (rawDigits.length === 11 && (rawDigits.startsWith("8") || rawDigits.startsWith("7"))) {
+               rawDigits = rawDigits.slice(1);
             }
-
-            if (!validateEmail(data.email)) {
-               alert("Введите корректный email");
-               hasError = true;
-            }
-
-            if (!validatePhone(data['номер телефона'])) {
-               alert("Введите корректный номер телефона");
-               hasError = true;
-            }
-
-            if (!validatePassword(data.password)) {
-               alert("Пароль должен быть не менее 8 символов и содержать заглавные/строчные буквы, цифры и спецсимволы");
-               hasError = true;
-            }
-
-            if (data.password !== data.repeat_password) {
-               alert("Пароли не совпадают");
-               hasError = true;
-            }
-
-            if (hasError) return;
+            data.phone = "+7" + rawDigits;
 
             try {
                const response = await fetch("/registration", {
                   method: "POST",
-                  headers: {
-                     "Content-Type": "application/json",
-                  },
+                  headers: { "Content-Type": "application/json" },
                   body: JSON.stringify(data)
                });
+               const result = await response.json();
 
                if (!response.ok) {
-                  if (response.status === 400) {
-                     const errorData = await response.json();
-                     alert("Ошибка: " + errorData.errors[0].msg);
-                  } else if (response.status === 429) {
-                     const textError = await response.text();
-                     alert(textError);
-                  } else {
-                     alert("Произошла какая-то ошибка, повторите позже");
+                  // Если сервер вернул ошибку, показываем её.
+                  // Если ошибка связана с паролем, можно подсветить поле пароля, но пока просто алерт, как в вашем исходнике.
+                  if (result.message && result.message.includes("Пароль")) {
+                     toggleError(passInput, false, " (Слишком простой пароль)");
                   }
+                  alert(result.message || (result.errors ? result.errors[0].msg : "Ошибка регистрации"));
                   return;
                }
-
-               alert("Успешная регистрация"); // Или редирект, если нужно
+               window.location.href = "/pending";
             } catch (error) {
                alert("Ошибка сети: " + error.message);
             }
          });
       </script>
-   </body>
+   </section>
+</body>
 
-   </html>
-</DOCUMENT>
+</html>

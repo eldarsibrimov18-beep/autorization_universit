@@ -1,22 +1,27 @@
 const { DataTypes } = require("sequelize");
 module.exports = (sequelize) => {
-    return sequelize.define("university_program", {
+    return sequelize.define("UniversityProgram", {
         id_program: {
-            type: DataTypes.INTEGER,
+            type: DataTypes.BIGINT,
+            allowNull: false,
+            defaultValue: null,
             autoIncrement: true,
-            primaryKey: true,
+            primaryKey: true
         },
         id_university: {
-            type: DataTypes.INTEGER,
-            allowNull: false
+            type: DataTypes.BIGINT,
+            allowNull: false,
+            defaultValue: null
         },
         id_direction: {
-            type: DataTypes.INTEGER,
-            allowNull: false
+            type: DataTypes.BIGINT,
+            allowNull: false,
+            defaultValue: null
         },
         program_name: {
-            type: DataTypes.STRING,
+            type: DataTypes.STRING(255),
             allowNull: false,
+            defaultValue: null,
             validate: {
                 notEmpty: true
             }
@@ -25,10 +30,10 @@ module.exports = (sequelize) => {
             type: DataTypes.INTEGER,
             allowNull: false,
             defaultValue: 0
-        }
+        },
     }, {
         timestamps: false,
         underscored: true,
         tableName: 'university_program'
-    })
-}
+    });
+};
